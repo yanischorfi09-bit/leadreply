@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadreply"
+version = "0.1.0"
+description = "Draft customer replies using a local Ollama model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "LeadReply contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+leadreply = "leadreply.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leadreply*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
