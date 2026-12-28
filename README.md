@@ -1,306 +1,106 @@
-# \# LeadReply
+﻿# LeadReply
 
-# 
+LeadReply is an open-source command-line tool that helps customer support teams draft replies using a local AI model.
 
-# \*\*LeadReply\*\* is an open-source Python tool that generates customer support reply drafts using a locally running Ollama model.
+It uses Ollama to generate responses and includes validation checks to flag potentially unsupported claims.
 
-# 
+## Features
 
-# It helps freelancers, independent developers, and small businesses write clear and professional customer responses without automatically sending messages or accessing customer accounts.
+- Generate customer support reply drafts.
+- Support for English and French.
+- Three writing tones: professional, friendly, and concise.
+- Generate replies in all three tones.
+- Validate drafts for potentially unsupported claims.
+- Retry generation when a draft contains detected issues.
+- Run locally using Ollama.
 
-# 
+## Requirements
 
-# \## Features
+- Python 3.10 or newer.
+- Ollama installed and running.
+- A compatible Ollama model.
 
-# 
+## Installation
 
-# \- Generate customer reply drafts using a local AI model.
+Clone the repository:
 
-# \- Support for professional, friendly, and concise tones.
+```bash
+git clone https://github.com/yanischorfi09-bit/leadreply.git
+cd leadreply
+```
 
-# \- Generate all three tone variations with `--all-tones`.
+Install LeadReply:
 
-# \- Read customer messages from the terminal or a text file.
+```bash
+python -m pip install -e ".[dev]"
+```
 
-# \- Follow instructions designed to reduce invented information and unsupported promises.
+Download the default model:
 
-# \- No automatic email sending or external customer account access.
+```bash
+ollama pull qwen3:8b
+```
 
-# \- No cloud API key required.
+## Usage
 
-# 
+Start LeadReply:
 
-# \## Requirements
+```bash
+python -m leadreply.cli
+```
 
-# 
+Choose a tone:
 
-# \- Python 3.10+
+```bash
+python -m leadreply.cli --tone friendly
+```
 
-# \- \[Ollama](https://ollama.com/) installed and running.
+Generate all three tones:
 
-# \- A downloaded Ollama model, such as `qwen2.5:3b`.
+```bash
+python -m leadreply.cli --all-tones
+```
 
-# 
+Read a message from a file:
 
-# \## Installation
+```bash
+python -m leadreply.cli --input message.txt
+```
 
-# 
+Choose another model:
 
-# Clone the repository:
+```bash
+python -m leadreply.cli --model qwen2.5:3b
+```
 
-# 
+## Development
 
-# ```bash
+Run the test suite:
 
-# git clone https://github.com/yanischorfi09-bit/leadreply.git
+```bash
+python -m pytest
+```
 
-# cd leadreply
+## Limitations
 
-# ```
+LeadReply is currently a command-line drafting tool.
 
-# 
+It does not:
+- Send messages automatically.
+- Connect to Gmail, Shopify, or WhatsApp.
+- Retrieve or verify real order information.
+- Guarantee factually correct AI responses.
 
-# Create a virtual environment:
+Validation checks can detect some risky claims, but they cannot guarantee that every response is safe or accurate.
 
-# 
+Always review drafts before sending.
 
-# ```bash
+## Privacy
 
-# python -m venv .venv
+Customer messages are sent to the Ollama service running on your computer.
 
-# ```
+LeadReply does not include built-in analytics, telemetry, or automatic message sending.
 
-# 
+## License
 
-# Activate it:
-
-# 
-
-# \*\*Windows:\*\*
-
-# 
-
-# ```powershell
-
-# .venv\\Scripts\\activate
-
-# ```
-
-# 
-
-# \*\*macOS / Linux:\*\*
-
-# 
-
-# ```bash
-
-# source .venv/bin/activate
-
-# ```
-
-# 
-
-# Install LeadReply:
-
-# 
-
-# ```bash
-
-# python -m pip install -e .
-
-# ```
-
-# 
-
-# Download the default model:
-
-# 
-
-# ```bash
-
-# ollama pull qwen2.5:3b
-
-# ```
-
-# 
-
-# \## Usage
-
-# 
-
-# Start Ollama before running LeadReply.
-
-# 
-
-# \### Generate a professional reply
-
-# 
-
-# ```bash
-
-# python -m leadreply.cli
-
-# ```
-
-# 
-
-# Paste the customer's message and press `Ctrl+Z`, then Enter on Windows, or `Ctrl+D` on macOS/Linux.
-
-# 
-
-# \### Choose a tone
-
-# 
-
-# ```bash
-
-# python -m leadreply.cli --tone friendly
-
-# ```
-
-# 
-
-# Available tones:
-
-# 
-
-# \- `professional`
-
-# \- `friendly`
-
-# \- `concise`
-
-# 
-
-# \### Generate all three variations
-
-# 
-
-# ```bash
-
-# python -m leadreply.cli --all-tones
-
-# ```
-
-# 
-
-# \### Use a text file as input
-
-# 
-
-# ```bash
-
-# python -m leadreply.cli --input message.txt --tone professional
-
-# ```
-
-# 
-
-# \### Choose another Ollama model
-
-# 
-
-# ```bash
-
-# python -m leadreply.cli --model llama3.2
-
-# ```
-
-# 
-
-# \## Reliability
-
-# 
-
-# LeadReply uses prompt instructions designed to:
-
-# 
-
-# \- Avoid inventing order information, prices, dates, or company actions.
-
-# \- Avoid claiming that an order has been checked or processed.
-
-# \- Avoid promising refunds, replacements, or delivery dates.
-
-# \- Avoid fake signatures and unsupported claims.
-
-# \- Ask customers for missing information when necessary.
-
-# 
-
-# AI-generated responses can still contain mistakes. Always review the draft before using it.
-
-# 
-
-# \## Configuration
-
-# 
-
-# | Option | Description |
-
-# |---|---|
-
-# | `--model` | Ollama model name (default: `qwen2.5:3b`) |
-
-# | `--tone` | Response tone: professional, friendly, or concise |
-
-# | `--all-tones` | Generate replies in all three tones |
-
-# | `--input` | Read a customer message from a text file |
-
-# 
-
-# Ollama's local API is expected at `http://localhost:11434`.
-
-# 
-
-# \## Development
-
-# 
-
-# Install development dependencies:
-
-# 
-
-# ```bash
-
-# python -m pip install -e ".\[dev]"
-
-# ```
-
-# 
-
-# Run the tests:
-
-# 
-
-# ```bash
-
-# python -m pytest
-
-# ```
-
-# 
-
-# Contributions, bug reports, and feature suggestions are welcome.
-
-# 
-
-# \## Privacy
-
-# 
-
-# Customer messages are sent to the Ollama service running on your own computer.
-
-# 
-
-# LeadReply does not include analytics, telemetry, email access, or automatic message sending.
-
-# 
-
-# \## License
-
-# 
-
-# MIT License. See \[LICENSE](LICENSE).
-
+MIT License. See [LICENSE](LICENSE).
